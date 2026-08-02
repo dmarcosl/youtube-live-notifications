@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Check repository hygiene
+        run: ./Scripts/check-repository-hygiene.sh
+
+      - name: Run Swift tests
+        run: swift run YTNCoreTests
+
+      - name: Test release packaging metadata
+        run: ./Tests/ReleasePackagingTests.sh
+
+      - name: Build application
+        run: swift build
